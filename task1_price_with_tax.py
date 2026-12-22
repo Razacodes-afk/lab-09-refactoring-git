@@ -1,12 +1,13 @@
-def f(p, q):
-    t = p * q
-    t = t + t * 0.17
-    return t
+TAX_RATE = 0.17
+
+
+def calculate_price_with_tax(unit_price, quantity):
+    subtotal = unit_price * quantity
+    return subtotal + subtotal * TAX_RATE
 
 
 if __name__ == "__main__":
-    print(f(100, 2), f(0, 5), f(50, 1))
-    assert f(100, 2) == 234.0
-    assert f(0, 5) == 0.0
-    assert f(50, 1) == 58.5
-    print("Safety-net tests passed")
+    assert calculate_price_with_tax(100, 2) == 234.0
+    assert calculate_price_with_tax(0, 5) == 0.0
+    assert calculate_price_with_tax(50, 1) == 58.5
+    print("Tests still pass after refactoring")
